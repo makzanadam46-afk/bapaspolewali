@@ -30,32 +30,12 @@ async function main() {
     },
   });
 
-  const head = await prisma.user.create({
-    data: {
-      nip: "197501011998031002",
-      name: "Alfred Awoah",
-      email: "kepala@bapas.go.id",
-      password: headPassword,
-      role: Role.HEAD,
-      department: "Pimpinan / Kepala Balai",
-    },
-  });
 
-  const employee = await prisma.user.create({
-    data: {
-      nip: "199501012020121003",
-      name: "M. Akzan Adam",
-      email: "pegawai@bapas.go.id",
-      password: employeePassword,
-      role: Role.EMPLOYEE,
-      department: "Bimbingan Klien Pemasyarakatan",
-    },
-  });
 
-  console.log("✅ Berhasil membuat akun default:");
+
+
+  console.log(`✅ Berhasil membuat akun admin:`);
   console.log(`   - Admin: ${admin.email} (Password: admin123)`);
-  console.log(`   - Kepala: ${head.email} (Password: kepala123)`);
-  console.log(`   - Pegawai: ${employee.email} (Password: pegawai123)`);
 
   // 2. Seed Office Location: BAPAS Kelas II Polewali
   const office = await prisma.officeLocation.create({

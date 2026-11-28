@@ -32,13 +32,11 @@ Aplikasi web presensi pegawai modern berbasis **Next.js 14 (App Router)**, **Typ
 
 ---
 
-## 🔑 Akun Bawaan (Default Seeder)
+## 🔑 Akun Bawaan (Default)
 
-| Role | Email | NIP | Password Default |
+| Role | Email | NIP | Password |
 | :--- | :--- | :--- | :--- |
 | **Admin** | `admin@bapas.go.id` | `198501012010011001` | `admin123` |
-| **Kepala BAPAS** | `kepala@bapas.go.id` | `197501011998031002` | `kepala123` |
-| **Pegawai** | `pegawai@bapas.go.id` | `199501012020121003` | `pegawai123` |
 
 ---
 
