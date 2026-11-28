@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="50%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="35%" stop-color="#FACC15"/>
+      <stop offset="70%" stop-color="#EAB308"/>
+      <stop offset="100%" stop-color="#CA8A04"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="60%" stop-color="#0369A1"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Base Circle -->
+  <circle cx="60" cy="60" r="56" fill="url(#bgGrad)" stroke="url(#goldGrad)" stroke-width="3.5" filter="url(#shadow)"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.8"/>
+
+  <!-- Shield (Imigrasi & Pemasyarakatan) -->
+  <path d="M60 20 L86 32 V58 C86 77 60 94 60 94 C60 94 34 77 34 58 V32 Z" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+  <!-- Inner Bintang 5 Sudut (Pengayoman / Kemenimipas) -->
+  <path d="M60 30 L63.5 39.5 L73.5 39.5 L65.5 45 L68.5 54.5 L60 49 L51.5 54.5 L54.5 45 L46.5 39.5 L56.5 39.5 Z" fill="url(#goldGrad)"/>
+
+  <!-- Timbangan / Scales of Justice & Anchor symbol -->
+  <path d="M60 48 V72 M48 57 H72 M48 57 L43 67 H53 Z M72 57 L67 67 H77 Z" stroke="url(#goldGrad)" stroke-width="2" fill="url(#goldGrad)" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Laurel Wreath Leaves (Padi & Kapas) -->
+  <path d="M30 76 C 40 88, 80 88, 90 76" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

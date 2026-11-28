@@ -1,0 +1,141 @@
+// Prisma schema for Sistem Informasi Absensi Karyawan BAPAS Polewali
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String  @id @default(cuid())
+  nip        String  @unique
+  name       String
+  email      String  @unique
+  password   String
+  role       String  @default("EMPLOYEE")
+  department String?
+  photo      String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attendances        Attendance[]
+  leaveRequests      LeaveRequest[]
+  activityReports    ActivityReport[]
+  performanceReports PerformanceReport[]
+  employeeFolders    EmployeeFolder[]
+  employeeFiles      EmployeeFile[]
+
+  @@map("users")
+}
+
+model Attendance {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime
+  timeIn    DateTime?
+  timeOut   DateTime?
+  latIn     Float?
+  longIn    Float?
+  latOut    Float?
+  longOut   Float?
+  photoIn   String?
+  photoOut  String?
+  status    String    @default("HADIR")
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, date])
+  @@map("attendances")
+}
+
+model LeaveRequest {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type          String
+  startDate     DateTime
+  endDate       DateTime
+  reason        String
+  attachmentUrl String?
+  status        String   @default("PENDING")
+  approvedBy    String?
+  createdAt     DateTime @default(now())
+
+  @@map("leave_requests")
+}
+
+model OfficeLocation {
+  id           String   @id @default(cuid())
+  name         String
+  latitude     Float
+  longitude    Float
+  radiusMeters Float    @default(50.0)
+  isPrimary    Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("office_locations")
+}
+
+model ActivityReport {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String
+  category   String   @default("LITMAS")
+  clientName String?
+  notes      String?
+  photoUrl   String
+  latitude   Float
+  longitude  Float
+  address    String?
+  createdAt  DateTime @default(now())
+
+  @@map("activity_reports")
+}
+
+model PerformanceReport {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  documentUrl String
+  createdAt   DateTime @default(now())
+  rank        String? // Pangkat
+  position    String? // Jabatan
+
+  @@map("performance_reports")
+}
+
+model EmployeeFolder {
+  id        String           @id @default(cuid())
+  name      String
+  userId    String
+  user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parentId  String? // null = root folder for that employee
+  parent    EmployeeFolder?  @relation("FolderChildren", fields: [parentId], references: [id])
+  children  EmployeeFolder[] @relation("FolderChildren")
+  files     EmployeeFile[]
+  createdAt DateTime         @default(now())
+
+  @@map("employee_folders")
+}
+
+model EmployeeFile {
+  id           String          @id @default(cuid())
+  originalName String // uploaded file name
+  storagePath  String // public URL e.g. /uploads/pegawai/12345/doc.pdf
+  mimeType     String
+  size         Int
+  uploadedAt   DateTime        @default(now())
+  userId       String
+  user         User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId     String? // nullable – file can be in root folder
+  folder       EmployeeFolder? @relation(fields: [folderId], references: [id], onDelete: SetNull)
+
+  @@map("employee_files")
+}

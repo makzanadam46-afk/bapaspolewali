@@ -1,0 +1,38 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Testing & Production Builds
+/.next/
+/out/
+/build
+/dist
+*.tsbuildinfo
+
+# Environment Variables & Local Secrets
+.env
+.env*.local
+.env.production
+.env.development
+
+# Local SQLite Database
+/prisma/*.db
+/prisma/*.db-journal
+
+# Local Uploaded User Files & Documents (Selfies, Litmas, Documents)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Logs & Diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+*.pem
+.vscode/
+.idea/
